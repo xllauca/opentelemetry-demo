@@ -4,7 +4,10 @@
 apiVersion: tekton.dev/v1
 kind: PipelineRun
 metadata:
-  name: email-push
+  # generateName (no name): cada build crea un PipelineRun nuevo, email-push-<sufijo>. Con un
+  # nombre fijo, el segundo push chocaría con el anterior (se guardan los últimos 3). El
+  # dashboard de Grafana saca el servicio del prefijo <servicio>-push.
+  generateName: email-push-
   annotations:
     pipelinesascode.tekton.dev/on-event: "[push]"
     pipelinesascode.tekton.dev/on-target-branch: "[platform]"
