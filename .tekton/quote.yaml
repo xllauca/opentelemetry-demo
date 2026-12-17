@@ -1,0 +1,32 @@
+# Build de la imagen de quote con Pipelines-as-Code (Tekton del clúster de gestión).
+# Solo ELIGE el pipeline ci-image del catálogo y le pasa params: la plataforma rechaza pasos propios
+# (Kyverno). Docs: https://github.com/xllauca/platform-gitops/blob/main/docs/tekton.md
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: quote-push
+  annotations:
+    pipelinesascode.tekton.dev/on-event: "[push]"
+    pipelinesascode.tekton.dev/on-target-branch: "[platform]"
+    # El Dockerfile solo copia src/quote. Este archivo también cuenta: si cambia el build, se rehace.
+    pipelinesascode.tekton.dev/on-path-change: "[src/quote/**, .tekton/quote.yaml]"
+    pipelinesascode.tekton.dev/max-keep-runs: "3"
+spec:
+  pipelineRef:
+    resolver: cluster
+    params:
+      - {name: kind, value: pipeline}
+      - {name: name, value: ci-image}
+      - {name: namespace, value: tekton-catalog}
+  params:
+    - {name: git-url, value: "{{ repo_url }}"}
+    - {name: git-revision, value: "{{ revision }}"}
+    - {name: image, value: ghcr.io/xllauca/otel-demo/quote}
+    - {name: tag, value: "{{ revision }}"}
+    - {name: dockerfile, value: ./src/quote/Dockerfile}
+  workspaces:
+    - name: source
+      volumeClaimTemplate:
+        spec: {accessModes: [ReadWriteOnce], resources: {requests: {storage: 1Gi}}}
+    - name: dockerconfig
+      secret: {secretName: registry-push}
