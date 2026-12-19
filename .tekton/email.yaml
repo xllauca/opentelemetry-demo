@@ -38,3 +38,4 @@ spec:
     - name: shared
       volumeClaimTemplate:
         spec: {accessModes: [ReadWriteOnce], resources: {requests: {storage: 4Gi}}}
+# rebuild: firma con la key nueva de transit (PLAT-44)
