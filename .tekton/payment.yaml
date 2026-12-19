@@ -1,6 +1,7 @@
 # Build de la imagen de payment con Pipelines-as-Code (Tekton del clúster de gestión).
-# Solo ELIGE el pipeline ci-image del catálogo y le pasa params: la plataforma rechaza pasos propios
-# (Kyverno). Docs: https://github.com/xllauca/platform-gitops/blob/main/docs/tekton.md
+# Solo ELIGE el pipeline ci-image-zot del catálogo y le pasa params: la plataforma rechaza pasos
+# propios (Kyverno). La imagen va a Zot con un token efímero de la identidad build-otel-demo-payment
+# (sin PAT ni Secret de registry). Docs: https://github.com/xllauca/platform-gitops/blob/main/docs/zot.md
 apiVersion: tekton.dev/v1
 kind: PipelineRun
 metadata:
@@ -20,17 +21,21 @@ spec:
     resolver: cluster
     params:
       - {name: kind, value: pipeline}
-      - {name: name, value: ci-image}
+      - {name: name, value: ci-image-zot}
       - {name: namespace, value: tekton-catalog}
+  # Identidad del servicio: build-<repo>-<servicio>. Kyverno exige que coincida con la label de
+  # repo que pone PAC y con el final del param image (/otel-demo/payment).
+  taskRunTemplate:
+    serviceAccountName: build-otel-demo-payment
   params:
     - {name: git-url, value: "{{ repo_url }}"}
     - {name: git-revision, value: "{{ revision }}"}
-    - {name: image, value: ghcr.io/xllauca/otel-demo/payment}
+    - {name: image, value: zot.mgmt.llauca.io/otel-demo/payment}
     - {name: tag, value: "{{ revision }}"}
     - {name: dockerfile, value: ./src/payment/Dockerfile}
   workspaces:
-    - name: source
+    # Un solo workspace: el pipeline usa subPath src (código) e image (layout OCI). Kyverno le
+    # agrega tekton.dev/auto-cleanup-pvc para que el disco se borre al terminar.
+    - name: shared
       volumeClaimTemplate:
-        spec: {accessModes: [ReadWriteOnce], resources: {requests: {storage: 1Gi}}}
-    - name: dockerconfig
-      secret: {secretName: registry-push}
+        spec: {accessModes: [ReadWriteOnce], resources: {requests: {storage: 4Gi}}}
