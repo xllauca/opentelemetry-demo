@@ -43,3 +43,4 @@ spec:
 # rebuild: imagen para probar el Warehouse de Kargo contra Zot (PLAT-1)
 # rebuild: escaneo con Trivy y attestations SBOM/CVEs firmadas con ci-attest (PLAT-50)
 # rebuild: identidad fija de los steps de image-push (uid 65532) y attestations (PLAT-50)
+# rebuild: validar CNP de OpenBao y persistencia en Spaces (PLAT-68, PLAT-70)
