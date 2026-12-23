@@ -41,3 +41,4 @@ spec:
 # rebuild: firma con la key nueva de transit (PLAT-44)
 # rebuild: revisar enmascarado de credenciales en logs
 # rebuild: imagen para probar el Warehouse de Kargo contra Zot (PLAT-1)
+# rebuild: escaneo con Trivy y attestations SBOM/CVEs firmadas con ci-attest (PLAT-50)
