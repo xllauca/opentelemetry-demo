@@ -40,3 +40,4 @@ spec:
         spec: {accessModes: [ReadWriteOnce], resources: {requests: {storage: 4Gi}}}
 # rebuild: firma con la key nueva de transit (PLAT-44)
 # rebuild: revisar enmascarado de credenciales en logs
+# rebuild: imagen para probar el Warehouse de Kargo contra Zot (PLAT-1)
