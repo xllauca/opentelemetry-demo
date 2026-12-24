@@ -17,6 +17,9 @@
 # https://mcr.microsoft.com/v2/dotnet/sdk/tags/list
 FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0.101@sha256:d50f6bd1a60bcc7a16eb0ea542e5663a7ddba5308a35f106c53e5c4465873831 AS base
 ARG TARGETARCH
+# The SDK telemetry exporter queries the Azure VM metadata endpoint on every dotnet command and
+# waits for it to time out where egress to it is dropped: https://github.com/dotnet/sdk/issues/56928
+ENV DOTNET_CLI_TELEMETRY_OPTOUT=1
 
 WORKDIR /usr/src/app/
 
