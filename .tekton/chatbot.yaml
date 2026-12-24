@@ -1,0 +1,44 @@
+# Build de la imagen de chatbot con Pipelines-as-Code (Tekton del clúster de gestión).
+# Solo ELIGE el pipeline ci-image-zot del catálogo y le pasa params: la plataforma rechaza pasos
+# propios (Kyverno). La imagen va a Zot con un token efímero de la identidad build-otel-demo-chatbot
+# (sin PAT ni Secret de registry). Docs: https://github.com/xllauca/platform-gitops/blob/main/docs/zot.md
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  # generateName (no name): cada build crea un PipelineRun nuevo, chatbot-push-<sufijo>. Con un nombre
+  # fijo, el segundo push chocaría con el anterior (se guardan los últimos 3). El dashboard de
+  # Grafana saca el servicio del prefijo <servicio>-push.
+  generateName: chatbot-push-
+  annotations:
+    pipelinesascode.tekton.dev/on-event: "[push]"
+    pipelinesascode.tekton.dev/on-target-branch: "[platform]"
+    # El Dockerfile solo usa src/chatbot. Este archivo también cuenta: si cambia el build, se rehace.
+    pipelinesascode.tekton.dev/on-path-change: "[src/chatbot/**, .tekton/chatbot.yaml]"
+    pipelinesascode.tekton.dev/max-keep-runs: "3"
+spec:
+  pipelineRef:
+    resolver: cluster
+    params:
+      - {name: kind, value: pipeline}
+      - {name: name, value: ci-image-zot}
+      - {name: namespace, value: tekton-catalog}
+  # Identidad del servicio: build-<repo>-<servicio>. Kyverno exige que coincida con la label de
+  # repo que pone PAC y con el final del param image (/otel-demo/chatbot).
+  taskRunTemplate:
+    serviceAccountName: build-otel-demo-chatbot
+  params:
+    - {name: git-url, value: "{{ repo_url }}"}
+    - {name: git-revision, value: "{{ revision }}"}
+    - {name: image, value: zot.mgmt.llauca.io/otel-demo/chatbot}
+    - {name: dockerfile, value: ./src/chatbot/Dockerfile}
+    # Metadatos OCI que muestra Zot. Los tags los calcula el pipeline (versión de git describe
+    # y SHA completo): no se eligen acá.
+    - {name: description, value: "Interfaz de chat en el navegador que conversa con el agente de IA (Python, Gradio)"}
+    - {name: licenses, value: Apache-2.0}
+    - {name: vendor, value: OpenTelemetry}
+  workspaces:
+    # Un solo workspace: el pipeline usa subPath src (código) e image (layout OCI). Kyverno le
+    # agrega tekton.dev/auto-cleanup-pvc para que el disco se borre al terminar.
+    - name: shared
+      volumeClaimTemplate:
+        spec: {accessModes: [ReadWriteOnce], resources: {requests: {storage: 4Gi}}}
