@@ -30,8 +30,12 @@ spec:
     - {name: git-url, value: "{{ repo_url }}"}
     - {name: git-revision, value: "{{ revision }}"}
     - {name: image, value: zot.mgmt.llauca.io/otel-demo/email}
-    - {name: tag, value: "{{ revision }}"}
     - {name: dockerfile, value: ./src/email/Dockerfile}
+    # Metadatos OCI que muestra Zot. Los tags los calcula el pipeline (versión de git describe
+    # y SHA completo): no se eligen acá.
+    - {name: description, value: "Envía el correo de confirmación de la orden (Ruby)"}
+    - {name: licenses, value: Apache-2.0}
+    - {name: vendor, value: OpenTelemetry}
   workspaces:
     # Un solo workspace: el pipeline usa subPath src (código) e image (layout OCI). Kyverno le
     # agrega tekton.dev/auto-cleanup-pvc para que el disco se borre al terminar.
