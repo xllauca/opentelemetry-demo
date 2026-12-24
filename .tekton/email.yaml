@@ -45,3 +45,4 @@ spec:
 # rebuild: identidad fija de los steps de image-push (uid 65532) y attestations (PLAT-50)
 # rebuild: validar CNP de OpenBao y persistencia en Spaces (PLAT-68, PLAT-70)
 # rebuild: validar builds por PAC sin Tekton Triggers (PLAT-21)
+# rebuild: buildah sin privileged, en user namespace propio (PLAT-12)
