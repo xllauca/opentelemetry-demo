@@ -10,12 +10,20 @@ metadata:
   # Grafana saca el servicio del prefijo <servicio>-push.
   generateName: currency-push-
   annotations:
-    pipelinesascode.tekton.dev/on-event: "[push]"
-    pipelinesascode.tekton.dev/on-target-branch: "[platform]"
+    # Cuándo corre (CEL: reemplaza on-event, on-target-branch y on-path-change):
+    #   - push a platform que toque alguno de los paths, o
+    #   - un comando de PAC comentado en un commit: /test <servicio>-push (solo este) o /retest
+    #     (todos). Así se reconstruye sin commits de relleno. Solo colaboradores del repo.
     # El Dockerfile copia src/currency y pb/demo.proto (el contrato gRPC compartido). .env trae la
     # versión de opentelemetry-cpp que se compila (OPENTELEMETRY_CPP_VERSION): si upstream la sube,
     # currency se rehace. Este archivo también cuenta: si cambia el build, se rehace.
-    pipelinesascode.tekton.dev/on-path-change: "[src/currency/**, pb/**, .env, .tekton/currency.yaml]"
+    pipelinesascode.tekton.dev/on-cel-expression: >-
+      target_branch == "platform" && (headers["x-github-event"] == "commit_comment" ||
+      (event == "push" && (
+        "src/currency/**".pathChanged() ||
+        "pb/**".pathChanged() ||
+        ".env".pathChanged() ||
+        ".tekton/currency.yaml".pathChanged())))
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:

@@ -10,11 +10,18 @@ metadata:
   # dashboard de Grafana saca el servicio del prefijo <servicio>-push.
   generateName: payment-push-
   annotations:
-    pipelinesascode.tekton.dev/on-event: "[push]"
-    pipelinesascode.tekton.dev/on-target-branch: "[platform]"
+    # Cuándo corre (CEL: reemplaza on-event, on-target-branch y on-path-change):
+    #   - push a platform que toque alguno de los paths, o
+    #   - un comando de PAC comentado en un commit: /test <servicio>-push (solo este) o /retest
+    #     (todos). Así se reconstruye sin commits de relleno. Solo colaboradores del repo.
     # El Dockerfile copia src/payment y además pb/demo.proto (el contrato gRPC compartido): si el
     # proto cambia, payment se rehace. Este archivo también cuenta: si cambia el build, se rehace.
-    pipelinesascode.tekton.dev/on-path-change: "[src/payment/**, pb/demo.proto, .tekton/payment.yaml]"
+    pipelinesascode.tekton.dev/on-cel-expression: >-
+      target_branch == "platform" && (headers["x-github-event"] == "commit_comment" ||
+      (event == "push" && (
+        "src/payment/**".pathChanged() ||
+        "pb/demo.proto".pathChanged() ||
+        ".tekton/payment.yaml".pathChanged())))
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:

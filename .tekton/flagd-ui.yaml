@@ -10,11 +10,18 @@ metadata:
   # dashboard de Grafana saca el servicio del prefijo <servicio>-push.
   generateName: flagd-ui-push-
   annotations:
-    pipelinesascode.tekton.dev/on-event: "[push]"
-    pipelinesascode.tekton.dev/on-target-branch: "[platform]"
+    # Cuándo corre (CEL: reemplaza on-event, on-target-branch y on-path-change):
+    #   - push a platform que toque alguno de los paths, o
+    #   - un comando de PAC comentado en un commit: /test <servicio>-push (solo este) o /retest
+    #     (todos). Así se reconstruye sin commits de relleno. Solo colaboradores del repo.
     # El Dockerfile copia src/flagd-ui y los flags de ejemplo de flagd (src/flagd/demo.flagd.json,
     # que usan sus tests). Este archivo también cuenta: si cambia el build, se rehace.
-    pipelinesascode.tekton.dev/on-path-change: "[src/flagd-ui/**, src/flagd/demo.flagd.json, .tekton/flagd-ui.yaml]"
+    pipelinesascode.tekton.dev/on-cel-expression: >-
+      target_branch == "platform" && (headers["x-github-event"] == "commit_comment" ||
+      (event == "push" && (
+        "src/flagd-ui/**".pathChanged() ||
+        "src/flagd/demo.flagd.json".pathChanged() ||
+        ".tekton/flagd-ui.yaml".pathChanged())))
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:
