@@ -10,17 +10,11 @@ metadata:
   # dashboard de Grafana saca el servicio del prefijo <servicio>-push.
   generateName: load-generator-push-
   annotations:
-    # Cuándo corre (CEL: reemplaza on-event, on-target-branch y on-path-change):
-    #   - push a platform que toque alguno de los paths, o
-    #   - un comando de PAC comentado en un commit: /test <servicio>-push (solo este) o /retest
-    #     (todos). Así se reconstruye sin commits de relleno. Solo colaboradores del repo.
+    pipelinesascode.tekton.dev/on-event: "[push]"
+    pipelinesascode.tekton.dev/on-target-branch: "[platform]"
     # El Dockerfile copia solo src/load-generator (Locust). Este archivo también cuenta: si cambia
     # el build, se rehace.
-    pipelinesascode.tekton.dev/on-cel-expression: >-
-      target_branch == "platform" && (headers["x-github-event"] == "commit_comment" ||
-      (event == "push" && (
-        "src/load-generator/**".pathChanged() ||
-        ".tekton/load-generator.yaml".pathChanged())))
+    pipelinesascode.tekton.dev/on-path-change: "[src/load-generator/**, .tekton/load-generator.yaml]"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:
