@@ -26,7 +26,7 @@ RUN install-php-extensions opcache pcntl protobuf opentelemetry
 
 WORKDIR /var/www
 
-USER www-data
+USER 82:82
 
 COPY --from=vendor /tmp/vendor/ vendor/
 

@@ -25,4 +25,6 @@ COPY ./src/email/email_server.rb email_server.rb
 
 ARG EMAIL_PORT=6060
 EXPOSE ${EMAIL_PORT}
+RUN addgroup -S -g 65532 nonroot && adduser -S -D -u 65532 -G nonroot -h /home/nonroot nonroot
+USER 65532:65532
 ENTRYPOINT ["bundle", "exec", "ruby", "email_server.rb"]

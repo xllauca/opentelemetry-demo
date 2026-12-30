@@ -9,7 +9,7 @@ USER root
 RUN apk upgrade --no-cache
 ARG OTEL_JAVA_AGENT_VERSION
 
-USER appuser
+USER 1000:1000
 
 ADD --chown=appuser:appuser https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/download/v$OTEL_JAVA_AGENT_VERSION/opentelemetry-javaagent.jar /tmp/opentelemetry-javaagent.jar
 

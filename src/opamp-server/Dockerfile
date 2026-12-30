@@ -39,4 +39,6 @@ COPY --from=builder /opamp-server /opamp-server
 EXPOSE 4320
 EXPOSE 4321
 
+RUN addgroup -S -g 65532 nonroot && adduser -S -D -u 65532 -G nonroot -h /home/nonroot nonroot
+USER 65532:65532
 ENTRYPOINT ["/opamp-server"]

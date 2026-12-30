@@ -24,4 +24,6 @@ RUN apt-get -qq update \
 COPY ./src/load-generator/locustfile.py .
 COPY ./src/load-generator/people.json .
 COPY ./src/load-generator/entrypoint.sh .
+RUN groupadd -g 65532 nonroot && useradd -l -u 65532 -g 65532 -m -s /usr/sbin/nologin nonroot
+USER 65532:65532
 ENTRYPOINT ["sh", "./entrypoint.sh"]

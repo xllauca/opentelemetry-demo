@@ -33,4 +33,6 @@ ARG AD_PORT=9555
 ARG AD_PROMETHEUS_PORT=9465
 EXPOSE ${AD_PORT}
 EXPOSE ${AD_PROMETHEUS_PORT}
+RUN groupadd -g 65532 nonroot && useradd -l -u 65532 -g 65532 -m -s /usr/sbin/nologin nonroot
+USER 65532:65532
 ENTRYPOINT [ "./build/install/opentelemetry-demo-ad/bin/Ad" ]

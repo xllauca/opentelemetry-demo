@@ -58,4 +58,6 @@ COPY --from=builder /usr/local/bin/currency /usr/local/bin/currency
 ARG CURRENCY_PORT=7001
 EXPOSE ${CURRENCY_PORT}
 
+RUN addgroup -S -g 65532 nonroot && adduser -S -D -u 65532 -G nonroot -h /home/nonroot nonroot
+USER 65532:65532
 ENTRYPOINT ["sh", "-c", "exec /usr/local/bin/currency \"${CURRENCY_PORT}\""]

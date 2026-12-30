@@ -8,7 +8,7 @@ RUN apt-get update && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-USER envoy
+USER 101:101
 
 WORKDIR /home/envoy
 

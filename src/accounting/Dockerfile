@@ -37,7 +37,7 @@ RUN dotnet publish "./Accounting/Accounting.csproj" -r linux-$TARGETARCH -c $BUI
 # -----------------------------------------------------------------------------
 
 FROM mcr.microsoft.com/dotnet/aspnet:11.0.1@sha256:7307feb1b08419ff3d001b9f0280fbc090f5ec31f8de3caddac5b460e9e284a9
-USER app
+USER 1654:1654
 WORKDIR /app
 COPY --from=publish /app/publish .
 
@@ -45,7 +45,7 @@ USER root
 RUN mkdir -p "/var/log/opentelemetry/dotnet"
 RUN chown app "/var/log/opentelemetry/dotnet"
 RUN chown app "/app/instrument.sh"
-USER app
+USER 1654:1654
 ENV OTEL_DOTNET_AUTO_TRACES_ADDITIONAL_SOURCES=Accounting.Consumer
 
 ENTRYPOINT ["./instrument.sh", "dotnet", "Accounting.dll"]

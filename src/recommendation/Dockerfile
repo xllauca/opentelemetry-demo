@@ -37,4 +37,6 @@ ENV JAVA_TOOL_OPTIONS="-Xmx300m -XX:+ExitOnOutOfMemoryError"
 
 ARG RECOMMENDATION_PORT=9001
 EXPOSE ${RECOMMENDATION_PORT}
+RUN groupadd -g 65532 nonroot && useradd -l -u 65532 -g 65532 -m -s /usr/sbin/nologin nonroot
+USER 65532:65532
 ENTRYPOINT [ "java", "-jar", "recommendation.jar" ]

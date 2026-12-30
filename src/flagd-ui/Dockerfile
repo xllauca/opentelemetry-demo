@@ -114,4 +114,5 @@ EXPOSE ${FLAGD_UI_PORT}
 # above and adding an entrypoint. See https://github.com/krallin/tini for details
 # ENTRYPOINT ["/tini", "--"]
 
+USER 65534:65534
 CMD ["sh", "-c", "ulimit -n 65536 && exec /app/bin/server"]

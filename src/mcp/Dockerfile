@@ -22,4 +22,6 @@ COPY src/mcp/run.py .
 ARG MCP_PORT=8011
 EXPOSE ${MCP_PORT}
 
+RUN groupadd -g 65532 nonroot && useradd -l -u 65532 -g 65532 -m -s /usr/sbin/nologin nonroot
+USER 65532:65532
 CMD ["python", "run.py"]
