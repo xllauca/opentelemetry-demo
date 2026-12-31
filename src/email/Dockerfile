@@ -13,6 +13,10 @@ RUN apk update && \
 
 FROM docker.io/library/ruby:4.0.10-alpine3.25@sha256:2683bb75460193a2a7c3bb63189929587a224bcdeeb01247361350a588969208
 
+# The base image bundles the debug gem; the email service does not use it (not in the Gemfile).
+# Remove it so its CVEs (CVE-2026-162279, CVE-2026-162280, fixed in debug 1.11.2) do not ship.
+RUN gem uninstall --all --ignore-dependencies --executables debug
+
 COPY --from=builder /usr/local/bundle/ /usr/local/bundle/
 
 WORKDIR /email_server
