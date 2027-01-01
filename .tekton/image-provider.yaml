@@ -14,7 +14,7 @@ metadata:
     pipelinesascode.tekton.dev/on-target-branch: "[platform]"
     # El Dockerfile copia solo src/image-provider (imágenes y config de nginx). Este archivo también
     # cuenta: si cambia el build, se rehace.
-    pipelinesascode.tekton.dev/on-path-change: "[src/image-provider/**, .tekton/image-provider.yaml]"
+    pipelinesascode.tekton.dev/on-path-change: "[src/image-provider/**, .tekton/image-provider.yaml, .rebuild-all]"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:

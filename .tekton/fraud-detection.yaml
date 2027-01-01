@@ -15,7 +15,7 @@ metadata:
     # El Dockerfile copia src/fraud-detection y pb/ (el contrato gRPC compartido). .env trae la
     # versión del agente de OpenTelemetry (OTEL_JAVA_AGENT_VERSION): si upstream la sube, se rehace.
     # Este archivo también cuenta: si cambia el build, se rehace.
-    pipelinesascode.tekton.dev/on-path-change: "[src/fraud-detection/**, pb/**, .env, .tekton/fraud-detection.yaml]"
+    pipelinesascode.tekton.dev/on-path-change: "[src/fraud-detection/**, pb/**, .env, .tekton/fraud-detection.yaml, .rebuild-all]"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:

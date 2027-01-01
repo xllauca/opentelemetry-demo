@@ -14,7 +14,7 @@ metadata:
     pipelinesascode.tekton.dev/on-target-branch: "[platform]"
     # El Dockerfile copia src/cart y pb/ (el contrato gRPC compartido): si el proto cambia, cart se
     # rehace. Este archivo también cuenta: si cambia el build, se rehace.
-    pipelinesascode.tekton.dev/on-path-change: "[src/cart/**, pb/**, .tekton/cart.yaml]"
+    pipelinesascode.tekton.dev/on-path-change: "[src/cart/**, pb/**, .tekton/cart.yaml, .rebuild-all]"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:

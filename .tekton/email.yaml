@@ -13,7 +13,7 @@ metadata:
     pipelinesascode.tekton.dev/on-event: "[push]"
     pipelinesascode.tekton.dev/on-target-branch: "[platform]"
     # El Dockerfile solo copia src/email. Este archivo también cuenta: si cambia el build, se rehace.
-    pipelinesascode.tekton.dev/on-path-change: "[src/email/**, .tekton/email.yaml]"
+    pipelinesascode.tekton.dev/on-path-change: "[src/email/**, .tekton/email.yaml, .rebuild-all]"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:

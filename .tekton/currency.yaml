@@ -15,7 +15,7 @@ metadata:
     # El Dockerfile copia src/currency y pb/demo.proto (el contrato gRPC compartido). .env trae la
     # versión de opentelemetry-cpp que se compila (OPENTELEMETRY_CPP_VERSION): si upstream la sube,
     # currency se rehace. Este archivo también cuenta: si cambia el build, se rehace.
-    pipelinesascode.tekton.dev/on-path-change: "[src/currency/**, pb/**, .env, .tekton/currency.yaml]"
+    pipelinesascode.tekton.dev/on-path-change: "[src/currency/**, pb/**, .env, .tekton/currency.yaml, .rebuild-all]"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:

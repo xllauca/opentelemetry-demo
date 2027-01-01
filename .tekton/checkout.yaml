@@ -14,7 +14,7 @@ metadata:
     pipelinesascode.tekton.dev/on-target-branch: "[platform]"
     # El Dockerfile copia solo src/checkout (incluye su genproto/, generado desde pb/). Este archivo
     # también cuenta: si cambia el build, se rehace.
-    pipelinesascode.tekton.dev/on-path-change: "[src/checkout/**, .tekton/checkout.yaml]"
+    pipelinesascode.tekton.dev/on-path-change: "[src/checkout/**, .tekton/checkout.yaml, .rebuild-all]"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:

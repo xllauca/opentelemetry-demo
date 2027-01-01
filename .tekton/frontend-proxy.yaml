@@ -14,7 +14,7 @@ metadata:
     pipelinesascode.tekton.dev/on-target-branch: "[platform]"
     # El Dockerfile copia solo src/frontend-proxy (plantilla de Envoy). Este archivo también cuenta:
     # si cambia el build, se rehace.
-    pipelinesascode.tekton.dev/on-path-change: "[src/frontend-proxy/**, .tekton/frontend-proxy.yaml]"
+    pipelinesascode.tekton.dev/on-path-change: "[src/frontend-proxy/**, .tekton/frontend-proxy.yaml, .rebuild-all]"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:

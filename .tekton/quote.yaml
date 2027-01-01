@@ -13,7 +13,7 @@ metadata:
     pipelinesascode.tekton.dev/on-event: "[push]"
     pipelinesascode.tekton.dev/on-target-branch: "[platform]"
     # El Dockerfile solo copia src/quote. Este archivo también cuenta: si cambia el build, se rehace.
-    pipelinesascode.tekton.dev/on-path-change: "[src/quote/**, .tekton/quote.yaml]"
+    pipelinesascode.tekton.dev/on-path-change: "[src/quote/**, .tekton/quote.yaml, .rebuild-all]"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:

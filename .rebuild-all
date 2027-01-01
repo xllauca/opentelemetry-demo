@@ -1,0 +1,6 @@
+# Disparador de rebuild de TODAS las imágenes (fork, rama platform).
+# Cada PipelineRun de .tekton/ incluye este archivo en su on-path-change: cualquier cambio acá
+# reconstruye los 22 servicios en un solo push. Usarlo cuando cambia algo común a todos los builds
+# que no está en su código: formato de firmas, catálogo de Tasks, base de escaneo.
+# Registro (el motivo de cada rebuild completo, el más nuevo arriba):
+2026-12-31  Firmas y attestations como Sigstore bundle (PLAT-32, PLAT-110).

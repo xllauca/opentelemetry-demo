@@ -14,7 +14,7 @@ metadata:
     pipelinesascode.tekton.dev/on-target-branch: "[platform]"
     # El Dockerfile copia src/recommendation y pb/ (el contrato gRPC compartido): si el proto cambia,
     # recommendation se rehace. Este archivo también cuenta: si cambia el build, se rehace.
-    pipelinesascode.tekton.dev/on-path-change: "[src/recommendation/**, pb/**, .tekton/recommendation.yaml]"
+    pipelinesascode.tekton.dev/on-path-change: "[src/recommendation/**, pb/**, .tekton/recommendation.yaml, .rebuild-all]"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:

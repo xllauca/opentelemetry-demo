@@ -14,7 +14,7 @@ metadata:
     pipelinesascode.tekton.dev/on-target-branch: "[platform]"
     # El Dockerfile copia src/accounting y pb/ (el contrato gRPC compartido). Este archivo también
     # cuenta: si cambia el build, se rehace.
-    pipelinesascode.tekton.dev/on-path-change: "[src/accounting/**, pb/**, .tekton/accounting.yaml]"
+    pipelinesascode.tekton.dev/on-path-change: "[src/accounting/**, pb/**, .tekton/accounting.yaml, .rebuild-all]"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:

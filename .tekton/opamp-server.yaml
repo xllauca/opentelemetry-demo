@@ -15,7 +15,7 @@ metadata:
     # El Dockerfile solo usa src/opamp-server (baja opamp-go de GitHub). .env trae la versión de
     # opamp-go (OPAMP_GO_VERSION): si upstream la sube, se rehace. Este archivo también cuenta: si
     # cambia el build, se rehace.
-    pipelinesascode.tekton.dev/on-path-change: "[src/opamp-server/**, .env, .tekton/opamp-server.yaml]"
+    pipelinesascode.tekton.dev/on-path-change: "[src/opamp-server/**, .env, .tekton/opamp-server.yaml, .rebuild-all]"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:

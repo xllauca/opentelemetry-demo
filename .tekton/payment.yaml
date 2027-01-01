@@ -14,7 +14,7 @@ metadata:
     pipelinesascode.tekton.dev/on-target-branch: "[platform]"
     # El Dockerfile copia src/payment y además pb/demo.proto (el contrato gRPC compartido): si el
     # proto cambia, payment se rehace. Este archivo también cuenta: si cambia el build, se rehace.
-    pipelinesascode.tekton.dev/on-path-change: "[src/payment/**, pb/demo.proto, .tekton/payment.yaml]"
+    pipelinesascode.tekton.dev/on-path-change: "[src/payment/**, pb/demo.proto, .tekton/payment.yaml, .rebuild-all]"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:

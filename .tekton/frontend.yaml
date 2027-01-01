@@ -14,7 +14,7 @@ metadata:
     pipelinesascode.tekton.dev/on-target-branch: "[platform]"
     # El Dockerfile copia solo src/frontend (los protos ya generados viven ahí). Este archivo
     # también cuenta: si cambia el build, se rehace.
-    pipelinesascode.tekton.dev/on-path-change: "[src/frontend/**, .tekton/frontend.yaml]"
+    pipelinesascode.tekton.dev/on-path-change: "[src/frontend/**, .tekton/frontend.yaml, .rebuild-all]"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:

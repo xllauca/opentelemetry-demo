@@ -14,7 +14,7 @@ metadata:
     pipelinesascode.tekton.dev/on-target-branch: "[platform]"
     # El Dockerfile copia src/mcp y src/shared/tools.py (las herramientas de la tienda, compartidas
     # con agent). Este archivo también cuenta: si cambia el build, se rehace.
-    pipelinesascode.tekton.dev/on-path-change: "[src/mcp/**, src/shared/**, .tekton/mcp.yaml]"
+    pipelinesascode.tekton.dev/on-path-change: "[src/mcp/**, src/shared/**, .tekton/mcp.yaml, .rebuild-all]"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:

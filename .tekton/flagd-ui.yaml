@@ -14,7 +14,7 @@ metadata:
     pipelinesascode.tekton.dev/on-target-branch: "[platform]"
     # El Dockerfile copia src/flagd-ui y los flags de ejemplo de flagd (src/flagd/demo.flagd.json,
     # que usan sus tests). Este archivo también cuenta: si cambia el build, se rehace.
-    pipelinesascode.tekton.dev/on-path-change: "[src/flagd-ui/**, src/flagd/demo.flagd.json, .tekton/flagd-ui.yaml]"
+    pipelinesascode.tekton.dev/on-path-change: "[src/flagd-ui/**, src/flagd/demo.flagd.json, .tekton/flagd-ui.yaml, .rebuild-all]"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
   pipelineRef:
